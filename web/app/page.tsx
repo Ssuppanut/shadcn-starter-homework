@@ -5,22 +5,26 @@ import { ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 
-// Figma asset URLs (valid 7 days from generation)
-const imgLogo = "https://www.figma.com/api/mcp/asset/0d6d133d-4cf7-4ddb-92f4-fe82559ba5ea"
-const imgLogoBar = "https://www.figma.com/api/mcp/asset/99c6521a-02bb-4e8a-bdf0-5a5c6a3339dc"
-const imgFigureImage = "https://www.figma.com/api/mcp/asset/0db74375-2864-487e-a3cc-91c145c7e865"
-const imgFigureHouse = "https://www.figma.com/api/mcp/asset/919f14a3-e1ff-483d-9c85-413083fe7ee2"
-const imgPhoto0 = "https://www.figma.com/api/mcp/asset/29e55bfb-67dd-4c75-bc3e-411b21922036"
-const imgPhoto1 = "https://www.figma.com/api/mcp/asset/1793f68b-bf97-46e0-9083-e51eec5ea2b6"
-const imgPhoto2 = "https://www.figma.com/api/mcp/asset/62f52312-c624-4aa4-9525-c52fb6367c66"
-const imgFigureImage1 = "https://www.figma.com/api/mcp/asset/69a4b761-be0a-430a-aa88-9e19aca6de69"
-const imgFigureImage2 = "https://www.figma.com/api/mcp/asset/189a2d63-951c-4f72-a222-a0c88d5aac8b"
-const imgCarouselWrapper = "https://www.figma.com/api/mcp/asset/6a3aa14c-fac9-4da1-8127-5c6c4c36b7fd"
-const imgQuestionImage = "https://www.figma.com/api/mcp/asset/0ff6c9ef-77d4-4ffb-9570-71b6a2a0b059"
-const imgLinkedin = "https://www.figma.com/api/mcp/asset/0be0b35d-9ee7-4358-b5d8-686632788317"
-const imgFacebook = "https://www.figma.com/api/mcp/asset/d93214a4-ffcc-4372-8c51-1c409dd83476"
+const imgSubtract     = "/images/subtract.svg"
+const imgLogo         = "/images/logo.svg"
+const imgLogo1        = "/images/logo1.svg"
+const imgLogo2        = "/images/logo2.svg"
+const imgFigureImage  = "/images/figure-image.png"
+const imgFigureHouse  = "/images/figure-house.png"
+const imgImage        = "/images/image.png"
+const imgImage1       = "/images/image1.png"
+const imgImage2       = "/images/image2.png"
+const imgFigureImage1 = "/images/figure-image1.png"
+const imgFigureImage2 = "/images/figure-image2.png"
+const imgWrapper      = "/images/wrapper.png"
+const imgImage3       = "/images/image3.png"
+const imgGrab         = "/images/grab.svg"
+const imgVector1      = "/images/vector1.svg"
+const imgVector2      = "/images/vector2.svg"
+const imgVector3      = "/images/vector3.svg"
+const imgVector4      = "/images/vector4.svg"
+const imgVector5      = "/images/vector5.svg"
 
 const navItems = [
   { label: "Home", hasChevron: true },
@@ -32,9 +36,9 @@ const navItems = [
 ]
 
 const galleryPhotos = [
-  { src: imgPhoto0, photographer: "Ornella Binni" },
-  { src: imgPhoto1, photographer: "Tom Byrom" },
-  { src: imgPhoto2, photographer: "Vladimir Malyavko" },
+  { src: imgImage,  photographer: "Ornella Binni" },
+  { src: imgImage1, photographer: "Tom Byrom" },
+  { src: imgImage2, photographer: "Vladimir Malyavko" },
 ]
 
 export default function Page() {
@@ -44,9 +48,9 @@ export default function Page() {
     <div className="bg-background w-full">
 
       {/* ── Header ─────────────────────────────────────────────── */}
-      <header className="bg-background flex items-center justify-between px-40 py-10 w-full">
-        <div className="relative h-10 w-[144px] shrink-0">
-          <img alt="Five Pathways" className="absolute inset-0 size-full object-contain" src={imgLogo} />
+      <header className="bg-background flex items-center justify-between px-40 py-7 w-full">
+        <div className="relative h-10 w-10 shrink-0">
+          <img alt="Five Pathways" className="absolute inset-0 size-full" src={imgSubtract} />
         </div>
         <nav className="flex gap-1 items-start">
           {navItems.map((item) => (
@@ -67,22 +71,22 @@ export default function Page() {
         </Button>
       </header>
 
-      <main>
+      <main className="flex flex-col gap-2">
 
         {/* ── Hero ───────────────────────────────────────────────── */}
-        <section className="relative h-[994px] w-full overflow-hidden flex flex-col items-center justify-center px-40 py-24">
+        <section className="relative h-[994px] w-full overflow-hidden flex flex-col items-center px-40 py-24">
           <img
             alt=""
             className="absolute inset-0 size-full object-bottom pointer-events-none"
             src={imgFigureImage}
           />
-          <div className="relative flex flex-col gap-10 items-center justify-center">
-            <div className="flex flex-col gap-2 text-center">
+          <div className="relative flex flex-col gap-10 items-center">
+            <div className="flex flex-col gap-2 items-start text-center">
               <div className="text-foreground w-[1080px]">
                 <p className="text-[96px] leading-[96px] font-normal">A retirement roadmap</p>
                 <p className="text-[96px] leading-[96px] font-normal">for everyone.</p>
               </div>
-              <div className="text-secondary-foreground h-[33px] flex flex-col justify-center">
+              <div className="text-secondary-foreground h-[33px] flex flex-col justify-center min-w-full">
                 <p className="text-[24px] leading-[32px] font-normal">
                   Retirement is a journey. Take it with confidence.
                 </p>
@@ -100,18 +104,60 @@ export default function Page() {
         </section>
 
         {/* ── Social Proof ───────────────────────────────────────── */}
-        <section className="bg-background flex flex-col gap-[49px] items-center overflow-hidden pb-20 pt-0.5 px-40 w-full">
-          <p className="font-normal italic text-[22.8px] leading-[35.84px] text-foreground text-center w-[192.87px]">
+        <section className="bg-background flex flex-col gap-[49px] items-center overflow-clip pb-20 pt-0.5 px-40 w-full">
+          <p className="font-light text-[20px] leading-[28px] text-foreground text-center">
             People are talking
           </p>
           <div className="flex gap-32 items-center">
-            {Array.from({ length: 7 }).map((_, i) => (
-              <div key={i} className="relative h-16 w-32 shrink-0">
-                <div className="absolute h-[24px] left-[20px] top-[20px] w-[87px]">
-                  <img alt="" className="absolute inset-0 size-full block" src={imgLogoBar} />
-                </div>
+            {/* Logo 1 */}
+            <div className="relative h-16 w-32 shrink-0">
+              <div className="absolute h-[24px] left-[20px] top-[20px] w-[87px]">
+                <img alt="" className="absolute inset-0 size-full block" src={imgLogo} />
               </div>
-            ))}
+            </div>
+            {/* Logo 2 */}
+            <div className="relative h-16 w-32 shrink-0">
+              <div className="absolute h-[32px] left-[50px] top-[16px] w-[29px]">
+                <img alt="" className="absolute inset-0 size-full block" src={imgLogo1} />
+              </div>
+            </div>
+            {/* Logo 3 — geometric (CSS) */}
+            <div className="relative h-16 w-32 shrink-0">
+              <div className="absolute bg-foreground h-[38px] left-[54px] top-[13px] w-[19px]" />
+              <div className="absolute bg-foreground h-[23px] left-[35px] top-[28px] w-[10px]" />
+              <div className="absolute bg-foreground left-[54px] rounded-[19px] size-[38px] top-[13px]" />
+              <div className="absolute bg-foreground left-[35px] rounded-[5px] size-[10px] top-[13px]" />
+            </div>
+            {/* Logo 4 — geometric (CSS) */}
+            <div className="relative h-16 w-32 shrink-0">
+              <div className="absolute bg-foreground left-[59px] rounded-[5px] size-[10px] top-[27px]" />
+              <div className="absolute bg-foreground left-[73px] rounded-[5px] size-[10px] top-[27px]" />
+              <div className="absolute bg-foreground left-[73px] rounded-[5px] size-[10px] top-[13px]" />
+              <div className="absolute bg-foreground left-[73px] rounded-[5px] size-[10px] top-[41px]" />
+              <div className="absolute bg-foreground left-[45px] rounded-[5px] size-[10px] top-[41px]" />
+            </div>
+            {/* Logo 5 — geometric + asset */}
+            <div className="relative h-16 w-32 shrink-0">
+              <div className="absolute h-[24px] left-[51px] top-[20px] w-[63px]">
+                <img alt="" className="absolute inset-0 size-full block" src={imgLogo2} />
+              </div>
+              <div className="absolute bg-foreground left-[27px] size-[12px] top-[20px]" />
+              <div className="absolute bg-foreground left-[15px] size-[12px] top-[32px]" />
+            </div>
+            {/* Logo 6 — geometric (CSS) */}
+            <div className="relative h-16 w-32 shrink-0">
+              <div className="absolute bg-foreground left-[54px] rounded-[19px] size-[20px] top-[9px]" />
+              <div className="absolute bg-foreground left-[80px] rounded-[19px] size-[20px] top-[9px]" />
+              <div className="absolute bg-foreground left-[28px] rounded-[5px] size-[20px] top-[9px]" />
+              <div className="absolute bg-foreground h-[46px] left-[28px] rounded-[5px] top-[9px] w-[20px]" />
+              <div className="absolute bg-foreground h-[20px] left-[54px] rounded-[5px] top-[35px] w-[46px]" />
+            </div>
+            {/* Logo 7 — same as Logo 1 */}
+            <div className="relative h-16 w-32 shrink-0">
+              <div className="absolute h-[24px] left-[20px] top-[20px] w-[87px]">
+                <img alt="" className="absolute inset-0 size-full block" src={imgLogo} />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -124,7 +170,7 @@ export default function Page() {
                 <p>the road to retirement</p>
               </div>
               <div className="flex gap-10 items-center w-full">
-                <div className="flex flex-[1_0_0] flex-col justify-center leading-[0] min-w-px text-foreground text-[20px]">
+                <div className="flex flex-[1_0_0] flex-col justify-center min-w-px text-foreground text-[20px]">
                   <p className="font-normal leading-[28px]">
                     {`Your journey through retirement is unique. Each part of your financial life is just one of many pathways on your personal retirement roadmap. But that roadmap can get a little complicated. It's ok to stop and ask for directions. Of course, if you ask three people for directions, you'll probably get three different answers. We're here to help you make sense of it all. We recognize that the route to retirement is not a single road. It is a journey to the place where all roads converge. We're here to make sure you reach your destination with confidence.`}
                   </p>
@@ -170,7 +216,7 @@ export default function Page() {
             </div>
           </div>
           <Button className="bg-primary text-primary-foreground h-9 px-4 rounded-lg text-sm font-medium shadow-[0px_1px_1px_rgba(0,0,0,0.1)]">
-            Primary
+            View All
           </Button>
         </section>
 
@@ -190,34 +236,34 @@ export default function Page() {
             </div>
           </div>
           <div className="flex flex-col gap-32 items-start overflow-hidden w-full">
-            {/* Article 1 — image left (fluid), text right (fixed) */}
+            {/* Article 1 — image left, text right */}
             <div className="flex gap-20 items-center w-full">
               <div className="aspect-[960/549] flex-1 min-w-0 relative">
-                <img alt="" className="absolute inset-0 size-full object-bottom pointer-events-none max-w-none" src="https://www.figma.com/api/mcp/asset/43f556b5-2e59-431a-b359-b0fe8457014c" />
+                <img alt="" className="absolute inset-0 size-full object-cover pointer-events-none max-w-none" src={imgFigureImage1} />
               </div>
               <div className="flex flex-col gap-6 items-start shrink-0 w-[560px]">
                 <p className="text-[36px] leading-[40px] font-medium text-foreground">Retirement Income Planning</p>
                 <p className="text-[16px] leading-[24px] font-light text-foreground">
                   {`You've got goals. But goals cost money. Make sure you have an income that works for you in retirement. And while we're at it, why not make that income guaranteed*? We'll show you how to get the most out of your current assets, pension, and/or Social Security (whatever you might have). We'll also be along for the full ride, helping to smooth things out when the road ahead gets a little bumpy. There are no shortcuts on the path to retirement,but we do know all kinds of clever side streets.`}
                 </p>
-                <Button className="bg-primary text-primary-foreground h-9 px-4 rounded-lg text-sm font-medium shadow-[0px_1px_1px_rgba(0,0,0,0.1)]">
-                  Primary
+                <Button variant="outline" className="bg-background border border-border h-9 px-4 rounded-lg text-sm font-medium text-foreground shadow-[0px_1px_1px_rgba(0,0,0,0.1)]">
+                  See details
                 </Button>
               </div>
             </div>
-            {/* Article 2 — text left (fixed), image right (fluid) */}
+            {/* Article 2 — text left, image right */}
             <div className="flex gap-20 items-center w-full">
               <div className="flex flex-col gap-6 items-start shrink-0 w-[560px]">
                 <p className="text-[36px] leading-[40px] font-medium text-foreground">Retirement Income Planning</p>
                 <p className="text-[16px] leading-[24px] font-light text-foreground">
                   {`You've got goals. But goals cost money. Make sure you have an income that works for you in retirement. And while we're at it, why not make that income guaranteed*? We'll show you how to get the most out of your current assets, pension, and/or Social Security (whatever you might have). We'll also be along for the full ride, helping to smooth things out when the road ahead gets a little bumpy. There are no shortcuts on the path to retirement,but we do know all kinds of clever side streets.`}
                 </p>
-                <Button className="bg-primary text-primary-foreground h-9 px-4 rounded-lg text-sm font-medium shadow-[0px_1px_1px_rgba(0,0,0,0.1)]">
-                  Primary
+                <Button variant="outline" className="bg-background border border-border h-9 px-4 rounded-lg text-sm font-medium text-foreground shadow-[0px_1px_1px_rgba(0,0,0,0.1)]">
+                  See details
                 </Button>
               </div>
               <div className="aspect-[960/549] flex-1 min-w-0 relative">
-                <img alt="" className="absolute inset-0 size-full object-bottom pointer-events-none max-w-none" src="https://www.figma.com/api/mcp/asset/40f45a72-4198-43b1-95ff-bcc662cf3704" />
+                <img alt="" className="absolute inset-0 size-full object-cover pointer-events-none max-w-none" src={imgFigureImage2} />
               </div>
             </div>
           </div>
@@ -241,7 +287,7 @@ export default function Page() {
 
           <div className="flex gap-32 items-start overflow-hidden w-full">
             {/* Choice Card */}
-            <div className="flex flex-col gap-0 h-[322.5px] items-start p-6 shrink-0 w-[560px]">
+            <div className="flex flex-col h-[322.5px] items-start p-6 shrink-0 w-[560px]">
               <div className="flex flex-col gap-3 items-start w-full">
                 <div className="flex flex-col items-start w-full">
                   <div className="flex items-center justify-center pb-3">
@@ -257,7 +303,7 @@ export default function Page() {
                 </div>
 
                 <div className="flex flex-col gap-3 h-[210.5px] items-start w-full">
-                  {/* Income Planning — selected */}
+                  {/* Income Planning */}
                   <button
                     onClick={() => setSelectedPlan("income")}
                     className={cn(
@@ -279,7 +325,7 @@ export default function Page() {
                         {selectedPlan === "income" && (
                           <div className="absolute left-[3px] overflow-hidden size-2 top-[3px]">
                             <div className="absolute inset-[8.33%]">
-                              <img alt="" className="absolute block inset-0 max-w-none size-full" src="https://www.figma.com/api/mcp/asset/0904a2e4-e634-4f00-856f-610ddb6e4dde" />
+                              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector1} />
                             </div>
                           </div>
                         )}
@@ -287,7 +333,7 @@ export default function Page() {
                     </div>
                   </button>
 
-                  {/* Legacy Planning — unselected */}
+                  {/* Legacy Planning */}
                   <button
                     onClick={() => setSelectedPlan("legacy")}
                     className={cn(
@@ -309,7 +355,7 @@ export default function Page() {
                         {selectedPlan === "legacy" && (
                           <div className="absolute left-[3px] overflow-hidden size-2 top-[3px]">
                             <div className="absolute inset-[8.33%]">
-                              <img alt="" className="absolute block inset-0 max-w-none size-full" src="https://www.figma.com/api/mcp/asset/0904a2e4-e634-4f00-856f-610ddb6e4dde" />
+                              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgVector1} />
                             </div>
                           </div>
                         )}
@@ -320,38 +366,33 @@ export default function Page() {
               </div>
             </div>
 
-            {/* Carousel — fluid, fills remaining space */}
-            <div className="flex flex-1 gap-4 items-center min-w-0">
-              {/* Previous button */}
+            {/* Carousel */}
+            <div className="flex flex-1 gap-4 items-center min-w-0 h-[323px]">
               <div className="bg-background border border-border flex items-center justify-center opacity-50 relative rounded-full shrink-0 size-8">
                 <div className="overflow-hidden relative shrink-0 size-4">
                   <div className="absolute inset-[20.83%]">
                     <div className="absolute inset-[-5.36%]">
-                      <img alt="" className="block max-w-none size-full" src="https://www.figma.com/api/mcp/asset/86926624-2d8b-46aa-93fa-17372e364053" />
+                      <img alt="" className="block max-w-none size-full" src={imgVector2} />
                     </div>
                   </div>
                 </div>
               </div>
-
-              {/* Card */}
-              <div className="flex flex-1 h-[360px] items-center min-w-0 p-1">
+              <div className="flex flex-1 h-full items-center min-w-0 p-1">
                 <div className="border border-border shadow-[0px_1px_1.5px_rgba(0,0,0,0.1)] flex flex-1 h-full items-center justify-center min-w-0 px-0 py-6 relative rounded-xl">
                   <div aria-hidden="true" className="absolute inset-0 pointer-events-none rounded-xl">
                     <div className="absolute bg-card inset-0 rounded-xl" />
-                    <img alt="" className="absolute max-w-none object-cover rounded-xl size-full" src="https://www.figma.com/api/mcp/asset/2f5139bf-ff65-4452-a5b6-13d054d95f05" />
+                    <img alt="" className="absolute max-w-none object-cover rounded-xl size-full" src={imgWrapper} />
                   </div>
                   <div className="flex flex-1 h-full items-center justify-center min-w-0 p-6 relative">
                     <div className="flex flex-col h-10 items-center justify-center shrink-0 w-[18px]" />
                   </div>
                 </div>
               </div>
-
-              {/* Next button */}
               <div className="bg-background border border-border flex items-center justify-center relative rounded-full shrink-0 size-8">
                 <div className="overflow-hidden relative shrink-0 size-4">
                   <div className="absolute inset-[20.83%]">
                     <div className="absolute inset-[-5.36%]">
-                      <img alt="" className="block max-w-none size-full" src="https://www.figma.com/api/mcp/asset/0a5f4f6a-d48f-41af-b72f-55a9ff5696eb" />
+                      <img alt="" className="block max-w-none size-full" src={imgVector3} />
                     </div>
                   </div>
                 </div>
@@ -362,7 +403,6 @@ export default function Page() {
 
         {/* ── FAQ / Form Section ─────────────────────────────────── */}
         <section className="flex flex-col gap-16 items-center px-40 py-24 w-full">
-          {/* Header: label centered, heading+subtitle left-aligned */}
           <div className="flex flex-col gap-10 items-center text-center w-[1200px]">
             <div className="flex flex-col font-light h-[31px] justify-center text-[20px] leading-[28px] text-foreground w-full">
               <p>Five Pathways Question Jar</p>
@@ -378,15 +418,14 @@ export default function Page() {
           </div>
 
           <div className="flex gap-10 items-center w-full">
-            {/* Image — fluid */}
+            {/* Image */}
             <div className="flex-1 h-[648px] min-w-0 relative">
-              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="https://www.figma.com/api/mcp/asset/a05e3ae9-44b4-4420-86ed-4c5a931a52bf" />
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage3} />
             </div>
 
-            {/* Form — fixed 725px */}
+            {/* Form */}
             <div className="flex flex-col gap-10 items-start shrink-0 w-[725px]">
               <div className="flex flex-col gap-6 items-start w-full">
-
                 {/* Row 1: Full name + Birthdate */}
                 <div className="flex gap-6 items-start w-full">
                   <div className="flex flex-col flex-1 gap-1 items-start min-w-0">
@@ -407,21 +446,19 @@ export default function Page() {
                   </div>
                   <div className="flex flex-col flex-1 gap-1 items-start min-w-0">
                     <p className="font-medium text-foreground text-sm leading-5 whitespace-nowrap">Phone</p>
-                    <Input placeholder="Enter your  Phone number" className="h-9 rounded-md border-border shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)] text-base w-full" />
+                    <Input placeholder="Enter your Phone number" className="h-9 rounded-md border-border shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)] text-base w-full" />
                   </div>
                 </div>
 
                 {/* Questions textarea */}
                 <div className="flex flex-col gap-3 items-start shrink-0 w-full">
                   <p className="font-medium text-foreground text-sm leading-5 whitespace-nowrap">Questions</p>
-                  <div className="bg-background border border-border flex gap-[65px] h-[80px] items-start justify-center overflow-hidden px-3 py-2 relative rounded-md shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)] shrink-0 w-full">
+                  <div className="bg-background border border-border flex h-[80px] items-start overflow-hidden px-3 py-2 relative rounded-md shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)] shrink-0 w-full">
                     <div className="flex flex-1 items-center min-w-0">
                       <p className="font-normal text-muted-foreground text-base leading-6 whitespace-nowrap shrink-0">Type your message here.</p>
                     </div>
-                    <div className="absolute left-[715px] size-[7px] top-[70px]">
-                      <div className="absolute inset-[-10.1%_0_0_-10.1%]">
-                        <img alt="" className="block max-w-none size-full" src="https://www.figma.com/api/mcp/asset/a64c4037-912e-4c4b-beb9-e2f0bbd91f27" />
-                      </div>
+                    <div className="absolute right-[10px] size-[7px] bottom-[10px]">
+                      <img alt="" className="block max-w-none size-full" src={imgGrab} />
                     </div>
                   </div>
                 </div>
@@ -429,18 +466,15 @@ export default function Page() {
                 {/* Your message textarea */}
                 <div className="flex flex-col gap-3 items-start shrink-0 w-full">
                   <p className="font-medium text-foreground text-sm leading-5 whitespace-nowrap">Your message</p>
-                  <div className="bg-background border border-border flex gap-[65px] h-[80px] items-start justify-center overflow-hidden px-3 py-2 relative rounded-md shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)] shrink-0 w-full">
+                  <div className="bg-background border border-border flex h-[80px] items-start overflow-hidden px-3 py-2 relative rounded-md shadow-[0px_1px_2px_0px_rgba(0,0,0,0.1)] shrink-0 w-full">
                     <div className="flex flex-1 items-center min-w-0">
                       <p className="font-normal text-muted-foreground text-base leading-6 whitespace-nowrap shrink-0">Type your message here.</p>
                     </div>
-                    <div className="absolute left-[715px] size-[7px] top-[70px]">
-                      <div className="absolute inset-[-10.1%_0_0_-10.1%]">
-                        <img alt="" className="block max-w-none size-full" src="https://www.figma.com/api/mcp/asset/a64c4037-912e-4c4b-beb9-e2f0bbd91f27" />
-                      </div>
+                    <div className="absolute right-[10px] size-[7px] bottom-[10px]">
+                      <img alt="" className="block max-w-none size-full" src={imgGrab} />
                     </div>
                   </div>
                 </div>
-
               </div>
 
               <div className="flex flex-col gap-6 items-start w-full">
@@ -455,10 +489,10 @@ export default function Page() {
                   </div>
                 </div>
 
-                {/* Submit button */}
-                <div className="bg-primary flex flex-col h-9 items-center justify-center px-4 py-2 relative rounded-lg shadow-[0px_1px_1px_rgba(0,0,0,0.1)] shrink-0">
-                  <p className="font-medium text-primary-foreground text-sm leading-5 whitespace-nowrap">Submit</p>
-                </div>
+                {/* Submit */}
+                <Button className="bg-primary text-primary-foreground h-9 px-4 rounded-lg text-sm font-medium shadow-[0px_1px_1px_rgba(0,0,0,0.1)]">
+                  Submit
+                </Button>
               </div>
             </div>
           </div>
@@ -485,25 +519,25 @@ export default function Page() {
       </main>
 
       {/* ── Footer ─────────────────────────────────────────────── */}
-      <footer className="flex flex-col items-center px-40 py-20 w-full">
+      <footer className="bg-foreground flex flex-col items-center overflow-clip px-40 py-20 w-full">
         <div className="flex gap-10 h-[690px] items-start w-full">
 
-          {/* Col 1: Brand + links + copyright */}
+          {/* Col 1: Brand + nav list + copyright */}
           <div className="flex flex-col flex-[1_0_0] h-full items-start justify-between min-w-px">
             <div className="flex flex-col gap-6 items-start w-full">
-              <div className="flex flex-col font-medium justify-center leading-[0] text-[24px] text-foreground whitespace-nowrap">
+              <div className="flex flex-col font-medium justify-center text-[24px] text-primary-foreground whitespace-nowrap">
                 <p className="leading-[32px] mb-0">Get directions on the</p>
                 <p className="leading-[32px]">road to retirement.</p>
               </div>
-              {["My guide", "Log in", "Upload Files Securely", "Claw machine game"].map((label) => (
-                <div key={label} className="bg-background border border-border flex flex-col h-9 items-start justify-center px-4 py-2 relative rounded-lg shadow-[0px_1px_1px_rgba(0,0,0,0.1)] shrink-0 w-full">
-                  <div className="flex items-center justify-center">
-                    <p className="font-medium text-foreground text-sm leading-5 whitespace-nowrap">{label}</p>
+              <div className="flex flex-col font-normal gap-2 items-start text-[18px] text-primary-foreground w-full">
+                {["My guide", "Log in", "Upload Files Securely", "Claw machine game"].map((label) => (
+                  <div key={label} className="flex flex-col justify-center shrink-0 w-full">
+                    <p className="leading-[28px]">{label}</p>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-            <div className="flex flex-col font-normal gap-1 items-start leading-[0] text-foreground w-full">
+            <div className="flex flex-col font-normal gap-1 items-start text-primary-foreground w-full">
               <div className="flex flex-col justify-center text-[14px] w-full">
                 <p className="leading-[22.4px] mb-0">Copyright © 2023, Five Pathways.</p>
                 <p className="leading-[22.4px]">All Rights Reserved.</p>
@@ -518,11 +552,9 @@ export default function Page() {
           <div className="flex flex-col flex-[1_0_0] gap-10 items-start min-w-px">
             <div className="flex flex-col gap-3 items-start w-full">
               <div className="border-b border-border flex items-start pb-[14px] shrink-0 w-full">
-                <div className="flex flex-col font-medium justify-center leading-[0] text-[24px] text-foreground whitespace-nowrap">
-                  <p className="leading-[32px]">Planning</p>
-                </div>
+                <p className="font-medium text-[24px] leading-[32px] text-primary-foreground whitespace-nowrap">Planning</p>
               </div>
-              <div className="flex flex-col font-normal gap-2 items-start leading-[0] text-[18px] text-foreground w-full">
+              <div className="flex flex-col font-normal gap-2 items-start text-[18px] text-primary-foreground w-full">
                 {["Income Planning", "Tax Planning", "Investment Planning", "Healthcare/Long Term Care Planning", "Legacy/Estate Planning"].map((item) => (
                   <div key={item} className="flex flex-col justify-center shrink-0 w-full">
                     <p className="leading-[28px]">{item}</p>
@@ -532,11 +564,9 @@ export default function Page() {
             </div>
             <div className="flex flex-col gap-3 items-start w-full">
               <div className="border-b border-border flex items-start pb-[14px] shrink-0 w-full">
-                <div className="flex flex-col font-medium justify-center leading-[0] text-[24px] text-foreground whitespace-nowrap">
-                  <p className="leading-[32px]">Products</p>
-                </div>
+                <p className="font-medium text-[24px] leading-[32px] text-primary-foreground whitespace-nowrap">Products</p>
               </div>
-              <div className="flex flex-col font-normal gap-2 items-start leading-[0] text-[18px] text-foreground w-full">
+              <div className="flex flex-col font-normal gap-2 items-start text-[18px] text-primary-foreground w-full">
                 {["Income Planning", "Legacy Planning", "Long Term Care"].map((item) => (
                   <div key={item} className="flex flex-col justify-center shrink-0 w-full">
                     <p className="leading-[28px]">{item}</p>
@@ -550,21 +580,17 @@ export default function Page() {
           <div className="flex flex-col flex-[1_0_0] gap-10 items-start min-w-px">
             <div className="flex flex-col gap-3 items-start w-full">
               <div className="border-b border-border flex items-start pb-[14px] shrink-0 w-full">
-                <div className="flex flex-col font-medium justify-center leading-[0] text-[24px] text-foreground whitespace-nowrap">
-                  <p className="leading-[32px]">Virtual Office</p>
-                </div>
+                <p className="font-medium text-[24px] leading-[32px] text-primary-foreground whitespace-nowrap">Virtual Office</p>
               </div>
-              <div className="flex flex-col font-normal justify-center leading-[0] text-[18px] text-foreground w-full">
+              <div className="flex flex-col font-normal justify-center text-[18px] text-primary-foreground w-full">
                 <p className="leading-[28px]">Front Desk</p>
               </div>
             </div>
             <div className="flex flex-col gap-3 items-start w-full">
               <div className="border-b border-border flex items-start pb-[14px] shrink-0 w-full">
-                <div className="flex flex-col font-medium justify-center leading-[0] text-[24px] text-foreground whitespace-nowrap">
-                  <p className="leading-[32px]">About</p>
-                </div>
+                <p className="font-medium text-[24px] leading-[32px] text-primary-foreground whitespace-nowrap">About</p>
               </div>
-              <div className="flex flex-col font-normal gap-2 items-start leading-[0] text-[18px] text-foreground w-full">
+              <div className="flex flex-col font-normal gap-2 items-start text-[18px] text-primary-foreground w-full">
                 {["About Five Pathways", "Meet Your Team", "Testimonials", "FAQs", "Contact", "Meet Angie"].map((item) => (
                   <div key={item} className="flex flex-col justify-center shrink-0 w-full">
                     <p className="leading-[28px]">{item}</p>
@@ -578,42 +604,27 @@ export default function Page() {
           <div className="flex flex-col flex-[1_0_0] gap-10 items-start min-w-px">
             <div className="flex flex-col gap-3 items-start w-full">
               <div className="border-b border-border flex items-start pb-[14px] shrink-0 w-full">
-                <div className="flex flex-col font-medium justify-center leading-[0] text-[24px] text-foreground whitespace-nowrap">
-                  <p className="leading-[32px]">Contact</p>
-                </div>
+                <p className="font-medium text-[24px] leading-[32px] text-primary-foreground whitespace-nowrap">Contact</p>
               </div>
-              <div className="flex flex-col font-normal items-start leading-[0] text-[18px] text-foreground w-full">
-                <div className="flex flex-col justify-center shrink-0 w-full">
-                  <p className="leading-[28px]">Email: service@fivepathways.com</p>
-                </div>
-                <div className="flex flex-col justify-center shrink-0 w-full">
-                  <p className="leading-[28px]">Phone: (480) 933-8300</p>
-                </div>
+              <div className="flex flex-col font-normal text-[18px] text-primary-foreground w-full">
+                <p className="leading-[28px]">Email: service@fivepathways.com</p>
+                <p className="leading-[28px]">Phone: (480) 933-8300</p>
               </div>
             </div>
-            <div className="flex flex-col gap-3 items-start shrink-0 w-full">
-              <div className="bg-background border border-border flex gap-1.5 h-8 items-center px-3 relative rounded-lg shadow-[0px_1px_1px_rgba(0,0,0,0.1)] shrink-0 w-full">
-                <div className="overflow-clip relative shrink-0 size-4">
-                  <div className="absolute inset-[8.33%_8.33%_12.5%_8.33%]">
-                    <div className="absolute inset-[-3.95%_-3.75%]">
-                      <img alt="" className="block max-w-none size-full" src={imgLinkedin} />
-                    </div>
+            {/* Social icon buttons */}
+            <div className="flex gap-3 items-start w-full">
+              <div className="bg-secondary flex flex-col items-center justify-center rounded-lg shrink-0 size-8">
+                <div className="relative shrink-0 size-4">
+                  <div className="absolute inset-[8.33%]">
+                    <img alt="LinkedIn" className="absolute block inset-0 max-w-none size-full" src={imgVector4} />
                   </div>
-                </div>
-                <div className="flex items-center justify-center">
-                  <p className="font-medium text-foreground text-sm leading-5 whitespace-nowrap">Linkedin</p>
                 </div>
               </div>
-              <div className="bg-background border border-border flex gap-1.5 h-8 items-center px-3 relative rounded-lg shadow-[0px_1px_1px_rgba(0,0,0,0.1)] shrink-0 w-full">
-                <div className="overflow-clip relative shrink-0 size-4">
-                  <div className="absolute bottom-[8.33%] left-[29.17%] right-1/4 top-[8.33%]">
-                    <div className="absolute inset-[-3.75%_-6.82%]">
-                      <img alt="" className="block max-w-none size-full" src={imgFacebook} />
-                    </div>
+              <div className="bg-secondary flex flex-col items-center justify-center rounded-lg shrink-0 size-8">
+                <div className="relative shrink-0 size-4">
+                  <div className="absolute bottom-[8.33%] left-1/4 right-[20.83%] top-[8.33%]">
+                    <img alt="Facebook" className="absolute block inset-0 max-w-none size-full" src={imgVector5} />
                   </div>
-                </div>
-                <div className="flex items-center justify-center">
-                  <p className="font-medium text-foreground text-sm leading-5 whitespace-nowrap">Linkedin</p>
                 </div>
               </div>
             </div>
